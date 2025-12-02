@@ -10,6 +10,7 @@ import { NotificationProvider } from './contexts/NotificationContext'
 import StudyDashboard from './components/study/StudyDashboard'
 import { AICoachProvider } from './contexts/AICoachContext'
 import AIChatScreen from './components/ai/AIChatScreen'
+import AddTaskScreen from './components/items/AddTaskScreen'
 
 
 import './App.css'
@@ -29,6 +30,7 @@ function App() {
                   <Route path="/personal-commitment/:commitmentId" element={<PersonalCommitmentDetailPage />} />
                   <Route path="/study" element={<StudyDashboard />} />
                   <Route path="/ai-chat" element={<AIChatScreen />} />
+                  <Route path="/add-item" element={<AddTaskScreen/>}/>
 
                 </Routes>
               </div>

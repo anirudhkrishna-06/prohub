@@ -1,7 +1,7 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { useAuth } from '../../contexts/AuthContext'
 import { useItems } from '../../hooks/useItems'
-import { LogOut, Plus, Target, Book, Heart, Calendar, CheckCircle2, Sparkles } from 'lucide-react'
+import { Menu, LogOut, Plus, Target, Book, Heart, Calendar, CheckCircle2, Sparkles } from 'lucide-react'
 import FloatingActionButton from './FloatingActionButton'
 import { formatDate, formatDateTime, isOverdue, daysUntil } from '../../utils/dateHelpers'
 import ProgressSphere from '../items/ProgressSphere'
@@ -9,11 +9,18 @@ import { useNavigate, Link } from 'react-router-dom'
 import NotificationCenter from '../notifications/NotificationCenter'
 import PomodoroTimer from '../study/PomodoroTimer'
 import AICoachDashboard from '../ai/AICoachDashboard'
+import AddItemModal from '../items/AddItemModal'
+import Sidebar from '../layout/sidebar'
+
 
 function Dashboard() {
   const { user, logout } = useAuth()
   const { items, loading, toggleTaskCompletion, toggleCommitmentCompletion } = useItems()
   const navigate = useNavigate()
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false)
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
+  const [notificationCount, setNotificationCount] = useState(3)
+
 
   const handleLogout = () => {
     logout()
@@ -33,36 +40,42 @@ function Dashboard() {
     <div className="min-h-screen bg-gray-50 pb-20 animate-fadeIn">
       {/* Header */}
       <header className="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-10 animate-slideUp">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-3">
           <div className="flex justify-between items-center h-16">
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">
-                Productivity Hub
-              </h1>
-              <p className="text-sm text-gray-500">
-                Welcome back, {user?.username}!
-              </p>
+              <img 
+                src="/src/assets/logo.png" 
+                alt="Logo"
+                className="h-12 w-auto object-contain"
+              />
+              
             </div>
             <div className="flex items-center gap-4 animate-fadeIn">
+              <Link 
+                to="/add-item"
+                className="flex items-center gap-2 px-4 py-2 text-sm bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-full hover:from-primary-600 hover:to-primary-700 transition-all shadow-md hover:shadow-lg"
+              >
+                <Plus className="w-4 h-4" />
+                Add New
+              </Link>
               <Link 
                 to="/ai-chat" 
                 className="flex items-center gap-2 px-4 py-2 text-sm bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-full hover:from-blue-600 hover:to-purple-600 transition-all shadow-md hover:shadow-lg"
               >
                 <Sparkles className="w-4 h-4" />
-                AI Coach
               </Link>
               <NotificationCenter />
               <Link to="/study" className="flex items-center gap-2 px-4 py-2 text-sm bg-blue-100 text-blue-700 rounded-full hover:bg-blue-200 transition-colors">
                 <Target className="w-4 h-4" />
-                Study
               </Link>
               <button
                 onClick={handleLogout}
                 className="flex items-center gap-2 px-4 py-2 text-xs text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors duration-200"
               >
                 <LogOut className="w-4 h-4" />
-                Logout
               </button>
+              
+          
             </div>
           </div>
         </div>
@@ -348,9 +361,8 @@ function Dashboard() {
           </div>
         </div>
       </main>
-
-      {/* Floating Action Button */}
-      <FloatingActionButton className="animate-pop" />
+      
+      
     </div>
   )
 }

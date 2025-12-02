@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { X, Target, Book, Heart, Calendar, Save } from 'lucide-react'
 import { useItems } from '../../hooks/useItems'
 
-function AddItemModal({ isOpen, onClose }) {
+function AddItemModal({ isOpen, onClose, fullScreenMode = false }) {
   const [activeTab, setActiveTab] = useState('project')
   const [formData, setFormData] = useState({})
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -83,7 +83,7 @@ function AddItemModal({ isOpen, onClose }) {
         console.log('🎉 Item saved successfully!')
         setFormData({})
         if (onClose) {
-          onClose(true, itemType)
+          onClose(true)
         }
       } else {
         console.error('❌ Failed to save item')
@@ -132,28 +132,19 @@ function AddItemModal({ isOpen, onClose }) {
   }
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 animate-fade-in">
-      <div className="bg-white rounded-3xl shadow-xl w-full max-w-md max-h-[90vh] overflow-hidden animate-slide-up">
+    <div className=" inset-0 bg-white flex items-center justify-center p-4 z-50 border border-gray-200 shadow-sm">
+      <div className="bg-white rounded-3xl shadow-xl w-full max-w-[450px] max-h-[90vh] overflow-hidden animate-slide-up border border-gray-300 shadow-[0_10px_10px_rgba(0,0,0,0.08)]">
         {/* Header */}
-        <div className="flex items-center justify-between py-2 px-7 border-b border-gray-200 m ">
-          <h2 className="text-sm font-semibold text-gray-900">Add New Item</h2>
-          <button
-            onClick={() => onClose && onClose()}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors duration-200"
-            type="button"
-          >
-            <X className="w-5 h-5 text-gray-500" />
-          </button>
-        </div>
+        
 
         {/* Tabs */}
-        <div className="border-b border-gray-200 mb-0">
+        <div className="border-b border-gray-200 mb-0 mt-3">
           <div className="flex p-2">
             {tabs.map(tab => (
               <button
                 key={tab.id}
                 onClick={() => handleTabChange(tab.id)}
-                className={`text-xs flex-1 flex items-center justify-center gap-4 py-2 px-4 rounded-lg font-medium transition-all duration-200 ${
+                className={`text-sm flex-1 flex items-center justify-center gap-4 py-2 px-4 rounded-lg font-medium transition-all duration-200 ${
                   activeTab === tab.id
                     ? 'bg-primary-50 text-primary-700'
                     : 'text-gray-500 hover:text-gray-700 hover:bg-gray-50'
@@ -324,7 +315,7 @@ function AddItemModal({ isOpen, onClose }) {
           <div className="flex gap-3 p-6 border-t border-gray-200 bg-gray-50">
             <button
               type="button"
-              onClick={() => onClose && onClose()}
+              onClick={() => onClose(false)}
               className="flex-1 btn-secondary py-3 text-xs rounded-full"
               disabled={isSubmitting}
             >

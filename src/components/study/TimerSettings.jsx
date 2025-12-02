@@ -34,21 +34,21 @@ function TimerSettings({ isOpen, onClose }) {
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-md max-h-[90vh] overflow-hidden animate-slide-up">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-gray-200">
-          <h2 className="text-xl font-semibold text-gray-900">Timer Settings</h2>
+          <h2 className="text-sm font-semibold text-gray-900">Timer Settings</h2>
           <button
             onClick={onClose}
-            className="p-2 hover:bg-gray-100 rounded-lg transition-colors duration-200"
+            className="p-2 hover:bg-gray-100 rounded-full transition-colors duration-200"
           >
-            <X className="w-5 h-5 text-gray-500" />
+            <X className="w-4 h-4 text-gray-500" />
           </button>
         </div>
 
-        <div className="p-6 space-y-6 max-h-[70vh] overflow-y-auto">
+        <div className="p-6 space-y-2 max-h-[70vh] overflow-y-auto">
           {/* Timer Durations */}
-          <div className="space-y-4">
+          <div className="space-y-1">
             <h3 className="font-semibold text-gray-900">Timer Durations</h3>
             
-            <div className="space-y-3">
+            <div className="space-y-1 text-xs">
               {Object.entries(TIMER_MODES).map(([key, mode]) => (
                 <div key={mode} className="flex items-center justify-between">
                   <label className="text-sm text-gray-700 capitalize">
