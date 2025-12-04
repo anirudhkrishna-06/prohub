@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { useAuth } from '../../contexts/AuthContext'
 import { useItems } from '../../hooks/useItems'
-import { Menu, LogOut, Plus, Target, Book, Heart, Calendar, CheckCircle2, Sparkles } from 'lucide-react'
+import { Menu, LogOut, Plus, Target, Book, Heart, Calendar, CheckCircle2, Sparkles, BookOpen } from 'lucide-react'
 import FloatingActionButton from './FloatingActionButton'
 import { formatDate, formatDateTime, isOverdue, daysUntil } from '../../utils/dateHelpers'
 import ProgressSphere from '../items/ProgressSphere'
@@ -51,6 +51,13 @@ function Dashboard() {
               
             </div>
             <div className="flex items-center gap-4 animate-fadeIn">
+              <Link
+                to="/subject-verse"
+                className="flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg transition-colors"
+              >
+                <BookOpen className="w-5 h-5" />
+                <span>Subject Verse</span>
+              </Link>
               <Link 
                 to="/add-item"
                 className="flex items-center gap-2 px-4 py-2 text-sm bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-full hover:from-primary-600 hover:to-primary-700 transition-all shadow-md hover:shadow-lg"

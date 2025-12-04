@@ -11,6 +11,7 @@ import StudyDashboard from './components/study/StudyDashboard'
 import { AICoachProvider } from './contexts/AICoachContext'
 import AIChatScreen from './components/ai/AIChatScreen'
 import AddTaskScreen from './components/items/AddTaskScreen'
+import SubjectVersePage from './pages/SubjectVersePage'
 
 
 import './App.css'
@@ -31,6 +32,7 @@ function App() {
                   <Route path="/study" element={<StudyDashboard />} />
                   <Route path="/ai-chat" element={<AIChatScreen />} />
                   <Route path="/add-item" element={<AddTaskScreen/>}/>
+                  <Route path="/subject-verse" element={<SubjectVersePage/>}/>
 
                 </Routes>
               </div>

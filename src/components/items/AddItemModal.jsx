@@ -1,13 +1,27 @@
-import React, { useState } from 'react'
-import { X, Target, Book, Heart, Calendar, Save } from 'lucide-react'
+import React, { useState, useEffect } from 'react'
+import { X, Target, Book, Heart, Calendar, Save, BookOpen } from 'lucide-react'
 import { useItems } from '../../hooks/useItems'
+import { getUserData, getCurrentUserData } from '../../utils/storage';
 
 function AddItemModal({ isOpen, onClose, fullScreenMode = false }) {
   const [activeTab, setActiveTab] = useState('project')
   const [formData, setFormData] = useState({})
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [subjects, setSubjects] = useState([]);
+
   
   const { addProject, addAcademicTask, addPersonalCommitment } = useItems()
+
+  useEffect(() => {
+    if (isOpen && activeTab === 'academic') {
+      const userData = getCurrentUserData();
+      if (userData && userData.subjects) {
+        setSubjects(userData.subjects);
+      } else {
+        setSubjects([]); // Set empty array if no subjects
+      }
+    }
+  }, [isOpen, activeTab]);
 
   if (!isOpen) return null
 
@@ -60,7 +74,9 @@ function AddItemModal({ isOpen, onClose, fullScreenMode = false }) {
             success = addAcademicTask({
               title: formData.title,
               description: formData.description,
-              dateTime: formData.dateTime
+              dateTime: formData.dateTime,
+              subjectId: formData.subjectId || null // Add this line
+
             })
             itemType = 'Academic task'
           }
@@ -116,6 +132,8 @@ function AddItemModal({ isOpen, onClose, fullScreenMode = false }) {
   }
 
   const validationError = getValidationError()
+
+  
 
   // Check if form is valid for enabling submit button
   const isFormValid = () => {
@@ -254,6 +272,34 @@ function AddItemModal({ isOpen, onClose, fullScreenMode = false }) {
                     className="input-field text-xs"
                     min={new Date().toISOString().slice(0, 16)}
                   />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                    Subject (Optional)
+                  </label>
+                  <div className="relative">
+                    <select
+                      value={formData.subjectId || ''}
+                      onChange={(e) => handleInputChange('subjectId', e.target.value)}
+                      className="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent text-sm appearance-none pr-8"
+                    >
+                      <option value="">No Subject</option>
+                      {subjects.map(subject => (
+                        <option 
+                          key={subject.id} 
+                          value={subject.id}
+                        >
+                          {subject.name}
+                        </option>
+                      ))}
+                    </select>
+                    <div className="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                      <BookOpen className="w-4 h-4 text-gray-400" />
+                    </div>
+                  </div>
+                  <p className="text-[10px] text-gray-500 mt-1">
+                    Link this task to a subject for better organization in Subject Verse
+                  </p>
                 </div>
               </>
             )}
